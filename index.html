@@ -17,798 +17,154 @@
       --radius: 10px;
       --shadow: 0 10px 25px rgba(0,0,0,0.1);
     }
-
-    * {
-      box-sizing: border-box;
-    }
-
-    body {
-      margin: 0;
-      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-      color: var(--text-main);
-      background: #fff;
-      line-height: 1.6;
-    }
-
-    a {
-      color: inherit;
-      text-decoration: none;
-    }
-
-    img {
-      max-width: 100%;
-      display: block;
-    }
-
-    /* Header / nav */
-
-    header {
-      position: sticky;
-      top: 0;
-      z-index: 20;
-      background: rgba(255,255,255,0.95);
-      backdrop-filter: blur(8px);
-      border-bottom: 1px solid #e3e7ee;
-    }
-
-    .nav {
-      max-width: var(--max-width);
-      margin: 0 auto;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 0.75rem 1.25rem;
-    }
-
-    .nav-brand {
-      font-size: 1.3rem;
-      font-weight: 700;
-      letter-spacing: 0.04em;
-    }
-
-    .nav-tagline {
-      font-size: 0.8rem;
-      color: var(--text-muted);
-    }
-
-    .nav-links {
-      display: flex;
-      gap: 1.5rem;
-      align-items: center;
-      font-size: 0.95rem;
-    }
-
-    .nav-links a {
-      position: relative;
-      padding-bottom: 0.1rem;
-    }
-
-    .nav-links a::after {
-      content: "";
-      position: absolute;
-      left: 0;
-      bottom: 0;
-      width: 0;
-      height: 2px;
-      background: var(--primary);
-      transition: width 0.2s ease;
-    }
-
-    .nav-links a:hover::after {
-      width: 100%;
-    }
-
-    .nav-cta {
-      padding: 0.4rem 0.85rem;
-      border-radius: 999px;
-      border: 1px solid var(--primary);
-      color: #fff;
-      background: var(--primary);
-      font-weight: 600;
-      font-size: 0.9rem;
-    }
-
-    .nav-cta:hover {
-      background: var(--primary-dark);
-      border-color: var(--primary-dark);
-    }
-
-    .nav-toggle {
-      display: none;
-      border: none;
-      background: none;
-      font-size: 1.5rem;
-      cursor: pointer;
-    }
-
-    /* Hero */
-
-    .hero {
-      position: relative;
-      min-height: 60vh;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      color: #fff;
-      text-align: center;
-      overflow: hidden;
-    }
-
-    .hero::before {
-      content: "";
-      position: absolute;
-      inset: 0;
-      background: linear-gradient(
-        135deg,
-        rgba(0,0,0,0.6),
-        rgba(0,0,0,0.1)
-      );
-      z-index: 1;
-    }
-
-    .hero img {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      transform: scale(1.02);
-    }
-
-    .hero-inner {
-      position: relative;
-      z-index: 2;
-      max-width: var(--max-width);
-      padding: 5rem 1.5rem 3rem;
-    }
-
-    .hero-title {
-      font-size: clamp(2.3rem, 4vw, 3rem);
-      margin-bottom: 0.5rem;
-    }
-
-    .hero-subtitle {
-      font-size: clamp(1rem, 1.4vw, 1.1rem);
-      max-width: 550px;
-      margin: 0 auto 1.75rem;
-    }
-
-    .hero-badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.4rem;
-      padding: 0.25rem 0.8rem;
-      background: rgba(0,0,0,0.45);
-      border-radius: 999px;
-      font-size: 0.8rem;
-      margin-bottom: 0.8rem;
-    }
-
-    .hero-badge span {
-      color: var(--accent);
-      font-weight: 600;
-    }
-
-    .hero-actions {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
-      gap: 0.75rem;
-    }
-
-    .btn-primary {
-      border: none;
-      background: var(--primary);
-      color: #fff;
-      padding: 0.7rem 1.4rem;
-      border-radius: 999px;
-      font-weight: 600;
-      font-size: 0.95rem;
-      cursor: pointer;
-      box-shadow: var(--shadow);
-    }
-
-    .btn-primary:hover {
-      background: var(--primary-dark);
-    }
-
-    .btn-outline {
-      border-radius: 999px;
-      padding: 0.7rem 1.3rem;
-      font-size: 0.95rem;
-      border: 1px solid rgba(255,255,255,0.7);
-      background: transparent;
-      color: #fff;
-      cursor: pointer;
-    }
-
-    .btn-outline:hover {
-      background: rgba(255,255,255,0.12);
-    }
-
-    /* Section base */
-
-    section {
-      padding: 3.5rem 1.25rem;
-    }
-
-    .section-inner {
-      max-width: var(--max-width);
-      margin: 0 auto;
-    }
-
-    .section-heading {
-      text-align: center;
-      margin-bottom: 2.5rem;
-    }
-
-    .section-heading h2 {
-      margin: 0;
-      font-size: 1.7rem;
-    }
-
-    .section-heading p {
-      margin: 0.5rem auto 0;
-      max-width: 550px;
-      color: var(--text-muted);
-      font-size: 0.95rem;
-    }
-
-    /* About */
-
-    #about {
-      background: var(--bg-light);
-    }
-
-    .about-grid {
-      display: grid;
-      grid-template-columns: minmax(0, 1.5fr) minmax(0, 1.2fr);
-      gap: 2.25rem;
-      align-items: start;
-    }
-
-    .about-text p {
-      margin-top: 0;
-      margin-bottom: 0.9rem;
-      font-size: 0.95rem;
-    }
-
-    .about-keypoints {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 0.8rem;
-      margin-top: 1.35rem;
-    }
-
-    .about-chip {
-      display: flex;
-      align-items: center;
-      gap: 0.65rem;
-      min-height: 68px;
-      padding: 0.85rem 0.9rem;
-      border-radius: var(--radius);
-      background: #fff;
-      border: 1px solid #dbe2ec;
-      font-size: 0.88rem;
-      text-align: left;
-      color: var(--text-muted);
-    }
-    .about-chip-icon {
-      flex: 0 0 1.65rem;
-      width: 1.65rem;
-      text-align: center;
-      font-size: 1.25rem;
-    }
-
-    .about-card {
-      background: #fff;
-      border-radius: var(--radius);
-      box-shadow: var(--shadow);
-      padding: 1.25rem;
-      font-size: 0.9rem;
-      color: var(--text-muted);
-    }
-
-    .about-card h3 {
-      margin-top: 0;
-      margin-bottom: 0.75rem;
-      font-size: 1.05rem;
-      color: var(--text-main);
-    }
-
-    /* Gallery / services */
-
-    .cards-grid {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0,1fr));
-      gap: 1.5rem;
-    }
-
-    .card {
-      background: #fff;
-      border-radius: var(--radius);
-      box-shadow: var(--shadow);
-      overflow: hidden;
-      display: flex;
-      flex-direction: column;
-      height: 100%;
-    }
-
-    .card img {
-      height: 190px;
-      object-fit: cover;
-    }
-
-    .card-body {
-      padding: 1.05rem 1.1rem 1.25rem;
-      font-size: 0.9rem;
-    }
-
-    .card-body h3 {
-      margin: 0 0 0.4rem;
-      font-size: 1.05rem;
-    }
-
-    .card-body p {
-      margin: 0.15rem 0;
-      color: var(--text-muted);
-    }
-
-
-
-    /* Photo gallery enhancements */
-    .card img {
-      width: 100%;
-      cursor: zoom-in;
-      transition: transform 0.25s ease, filter 0.25s ease;
-    }
-
-    .card img:hover,
-    .card img:focus-visible {
-      filter: brightness(0.96);
-      outline: 3px solid var(--primary);
-      outline-offset: -3px;
-    }
-
-    .card-body {
-      flex: 1;
-    }
-
-    .gallery-status {
-      margin: 0 0 1rem;
-      text-align: center;
-      color: var(--text-muted);
-      font-size: 0.9rem;
-    }
-    .gallery-extra {
-      margin-top: 1.5rem;
-    }
-    .gallery-extra .card img {
-      height: 220px;
-    }
-
-    /* Guest reviews */
-    #reviews {
-      background: var(--bg-light);
-    }
-
-    .reviews-panel {
-      max-width: 760px;
-      margin: 0 auto;
-      padding: clamp(1.5rem, 4vw, 2.5rem);
-      background: #fff;
-      border: 1px solid #e1e7ef;
-      border-radius: var(--radius);
-      box-shadow: var(--shadow);
-      text-align: center;
-    }
-
-    .reviews-mark {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      width: 54px;
-      height: 54px;
-      margin-bottom: 0.8rem;
-      border-radius: 50%;
-      background: #e0f2ff;
-      color: var(--primary-dark);
-      font-size: 1.5rem;
-    }
-
-    .reviews-panel h3 {
-      margin: 0 0 0.6rem;
-      font-size: 1.3rem;
-    }
-
-    .reviews-panel p {
-      max-width: 570px;
-      margin: 0 auto 1.25rem;
-      color: var(--text-muted);
-    }
-
-    .booking-link {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 0.5rem;
-      padding: 0.75rem 1.35rem;
-      border-radius: 999px;
-      background: var(--primary);
-      color: #fff;
-      font-weight: 650;
-      transition: background 0.2s ease, transform 0.2s ease;
-    }
-
-    .booking-link:hover {
-      background: var(--primary-dark);
-      transform: translateY(-1px);
-    }
-
-    .reviews-note {
-      display: block;
-      margin-top: 0.9rem;
-      color: var(--text-muted);
-      font-size: 0.78rem;
-    }
-
-    /* Accessible image lightbox */
-    .photo-lightbox {
-      width: min(94vw, 1100px);
-      max-width: none;
-      max-height: 92vh;
-      padding: 0;
-      border: 0;
-      border-radius: 12px;
-      background: #111;
-      box-shadow: 0 20px 60px rgba(0,0,0,0.4);
-      overflow: hidden;
-    }
-
-    .photo-lightbox::backdrop {
-      background: rgba(0,0,0,0.86);
-    }
-
-    .photo-lightbox img {
-      display: block;
-      width: 100%;
-      max-height: 82vh;
-      object-fit: contain;
-      background: #111;
-    }
-
-    .lightbox-toolbar {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 1rem;
-      padding: 0.65rem 0.85rem;
-      color: #fff;
-      font-size: 0.85rem;
-    }
-
-    .lightbox-close {
-      border: 1px solid rgba(255,255,255,0.5);
-      border-radius: 999px;
-      padding: 0.35rem 0.8rem;
-      background: transparent;
-      color: #fff;
-      font: inherit;
-      cursor: pointer;
-    }
-
-    .lightbox-close:hover {
-      background: rgba(255,255,255,0.15);
-    }
-
-    /* Facilities and local area */
-    #facilities { background: var(--bg-light); }
-    .feature-grid {
-      display: grid;
-      grid-template-columns: repeat(4, minmax(0, 1fr));
-      gap: 1rem;
-    }
-    .feature-item {
-      background: #fff;
-      border: 1px solid #e1e7ef;
-      border-radius: var(--radius);
-      padding: 1.1rem;
-      min-height: 112px;
-    }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; color: var(--text-main); background: #fff; line-height: 1.6; }
+    a { color: inherit; text-decoration: none; }
+    img { max-width: 100%; display: block; }
+    header { position: sticky; top: 0; z-index: 20; background: rgba(255,255,255,0.95); backdrop-filter: blur(8px); border-bottom: 1px solid #e3e7ee; }
+    .nav { max-width: var(--max-width); margin: 0 auto; display: flex; align-items: center; justify-content: space-between; padding: 0.75rem 1.25rem; }
+    .nav-brand { font-size: 1.3rem; font-weight: 700; letter-spacing: 0.04em; }
+    .nav-tagline { font-size: 0.8rem; color: var(--text-muted); }
+    .nav-links { display: flex; gap: 1.5rem; align-items: center; font-size: 0.95rem; }
+    .nav-links a { position: relative; padding-bottom: 0.1rem; }
+    .nav-links a::after { content: ""; position: absolute; left: 0; bottom: 0; width: 0; height: 2px; background: var(--primary); transition: width 0.2s ease; }
+    .nav-links a:hover::after { width: 100%; }
+    .nav-cta { padding: 0.4rem 0.85rem; border-radius: 999px; border: 1px solid var(--primary); color: #fff; background: var(--primary); font-weight: 600; font-size: 0.9rem; }
+    .nav-cta:hover { background: var(--primary-dark); border-color: var(--primary-dark); }
+    .nav-toggle { display: none; border: none; background: none; font-size: 1.5rem; cursor: pointer; }
+    .hero { position: relative; min-height: 60vh; display: flex; align-items: center; justify-content: center; color: #fff; text-align: center; overflow: hidden; }
+    .hero::before { content: ""; position: absolute; inset: 0; background: linear-gradient(135deg, rgba(0,0,0,0.6), rgba(0,0,0,0.1)); z-index: 1; }
+    .hero img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transform: scale(1.02); }
+    .hero-inner { position: relative; z-index: 2; max-width: var(--max-width); padding: 5rem 1.5rem 3rem; }
+    .hero-title { font-size: clamp(2.3rem, 4vw, 3rem); margin-bottom: 0.5rem; }
+    .hero-subtitle { font-size: clamp(1rem, 1.4vw, 1.1rem); max-width: 550px; margin: 0 auto 1.75rem; }
+    .hero-badge { display: inline-flex; align-items: center; gap: 0.4rem; padding: 0.25rem 0.8rem; background: rgba(0,0,0,0.45); border-radius: 999px; font-size: 0.8rem; margin-bottom: 0.8rem; }
+    .hero-badge span { color: var(--accent); font-weight: 600; }
+    .hero-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.75rem; }
+    .btn-primary { border: none; background: var(--primary); color: #fff; padding: 0.7rem 1.4rem; border-radius: 999px; font-weight: 600; font-size: 0.95rem; cursor: pointer; box-shadow: var(--shadow); }
+    .btn-primary:hover { background: var(--primary-dark); }
+    .btn-outline { border-radius: 999px; padding: 0.7rem 1.3rem; font-size: 0.95rem; border: 1px solid rgba(255,255,255,0.7); background: transparent; color: #fff; cursor: pointer; }
+    .btn-outline:hover { background: rgba(255,255,255,0.12); }
+    section { padding: 3.5rem 1.25rem; }
+    .section-inner { max-width: var(--max-width); margin: 0 auto; }
+    .section-heading { text-align: center; margin-bottom: 2.5rem; }
+    .section-heading h2 { margin: 0; font-size: 1.7rem; }
+    .section-heading p { margin: 0.5rem auto 0; max-width: 550px; color: var(--text-muted); font-size: 0.95rem; }
+    #about, #facilities, #reviews { background: var(--bg-light); }
+    .about-grid { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1.2fr); gap: 2.25rem; align-items: start; }
+    .about-text p { margin-top: 0; margin-bottom: 0.9rem; font-size: 0.95rem; }
+    .about-keypoints { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.8rem; margin-top: 1.35rem; }
+    .about-chip { display: flex; align-items: center; gap: 0.65rem; min-height: 68px; padding: 0.85rem 0.9rem; border-radius: var(--radius); background: #fff; border: 1px solid #dbe2ec; font-size: 0.88rem; text-align: left; color: var(--text-muted); }
+    .about-chip-icon { flex: 0 0 1.65rem; width: 1.65rem; text-align: center; font-size: 1.25rem; }
+    .about-card { background: #fff; border-radius: var(--radius); box-shadow: var(--shadow); padding: 1.25rem; font-size: 0.9rem; color: var(--text-muted); }
+    .about-card h3 { margin-top: 0; margin-bottom: 0.75rem; font-size: 1.05rem; color: var(--text-main); }
+    .cards-grid { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 1.5rem; }
+    .card { background: #fff; border-radius: var(--radius); box-shadow: var(--shadow); overflow: hidden; display: flex; flex-direction: column; height: 100%; }
+    .card img { width: 100%; height: 190px; object-fit: cover; cursor: zoom-in; transition: transform 0.25s ease, filter 0.25s ease; }
+    .card img:hover, .card img:focus-visible { filter: brightness(0.96); outline: 3px solid var(--primary); outline-offset: -3px; }
+    .card-body { padding: 1.05rem 1.1rem 1.25rem; font-size: 0.9rem; flex: 1; }
+    .card-body h3 { margin: 0 0 0.4rem; font-size: 1.05rem; }
+    .card-body p { margin: 0.15rem 0; color: var(--text-muted); }
+    .gallery-property { margin-top: 2.5rem; }
+    .gallery-property:first-of-type { margin-top: 0; }
+    .gallery-property-heading { display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; margin: 0 0 1rem; padding-bottom: 0.65rem; border-bottom: 2px solid #e5edf4; }
+    .gallery-property-heading h3 { margin: 0; font-size: 1.35rem; color: var(--primary-dark); }
+    .gallery-property-heading p { margin: 0; color: var(--text-muted); font-size: 0.85rem; }
+    .gallery-status { margin: 0 0 1rem; text-align: center; color: var(--text-muted); font-size: 0.9rem; }
+    .gallery-extra { margin-top: 0; }
+    .gallery-extra .card img { height: 220px; }
+    .gallery-empty { padding: 1rem; border: 1px dashed #cbd5e1; border-radius: var(--radius); color: var(--text-muted); text-align: center; }
+    .reviews-panel { max-width: 760px; margin: 0 auto; padding: clamp(1.5rem, 4vw, 2.5rem); background: #fff; border: 1px solid #e1e7ef; border-radius: var(--radius); box-shadow: var(--shadow); text-align: center; }
+    .reviews-mark { display: inline-flex; align-items: center; justify-content: center; width: 54px; height: 54px; margin-bottom: 0.8rem; border-radius: 50%; background: #e0f2ff; color: var(--primary-dark); font-size: 1.5rem; }
+    .reviews-panel h3 { margin: 0 0 0.6rem; font-size: 1.3rem; }
+    .reviews-panel p { max-width: 570px; margin: 0 auto 1.25rem; color: var(--text-muted); }
+    .booking-link { display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem; padding: 0.75rem 1.35rem; border-radius: 999px; background: var(--primary); color: #fff; font-weight: 650; transition: background 0.2s ease, transform 0.2s ease; }
+    .booking-link:hover { background: var(--primary-dark); transform: translateY(-1px); }
+    .reviews-note { display: block; margin-top: 0.9rem; color: var(--text-muted); font-size: 0.78rem; }
+    .photo-lightbox { width: min(94vw, 1100px); max-width: none; max-height: 92vh; padding: 0; border: 0; border-radius: 12px; background: #111; box-shadow: 0 20px 60px rgba(0,0,0,0.4); overflow: hidden; }
+    .photo-lightbox::backdrop { background: rgba(0,0,0,0.86); }
+    .photo-lightbox img { display: block; width: 100%; max-height: 82vh; object-fit: contain; background: #111; }
+    .lightbox-toolbar { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: 0.65rem 0.85rem; color: #fff; font-size: 0.85rem; }
+    .lightbox-close { border: 1px solid rgba(255,255,255,0.5); border-radius: 999px; padding: 0.35rem 0.8rem; background: transparent; color: #fff; font: inherit; cursor: pointer; }
+    .lightbox-close:hover { background: rgba(255,255,255,0.15); }
+    .feature-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; }
+    .feature-item { background: #fff; border: 1px solid #e1e7ef; border-radius: var(--radius); padding: 1.1rem; min-height: 112px; }
     .feature-item strong { display: block; margin-bottom: .25rem; color: var(--text-main); }
     .feature-item span { color: var(--text-muted); font-size: .86rem; }
     .feature-icon { display: block; font-size: 1.35rem; margin-bottom: .35rem; }
-    .info-strip {
-      margin-top: 1.5rem;
-      padding: 1rem 1.2rem;
-      background: #fff;
-      border-left: 4px solid var(--accent);
-      border-radius: 6px;
-      color: var(--text-muted);
-    }
+    .info-strip { margin-top: 1.5rem; padding: 1rem 1.2rem; background: #fff; border-left: 4px solid var(--accent); border-radius: 6px; color: var(--text-muted); }
     #explore { background: #fff; }
-    .places-grid {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 1rem;
-    }
-    .place-card {
-      border: 1px solid #e1e7ef;
-      border-radius: var(--radius);
-      padding: 1.2rem;
-      background: #fff;
-    }
+    .places-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
+    .place-card { border: 1px solid #e1e7ef; border-radius: var(--radius); padding: 1.2rem; background: #fff; }
     .place-card h3 { margin: 0 0 .35rem; font-size: 1.05rem; }
     .place-card p { margin: 0; color: var(--text-muted); font-size: .9rem; }
-
-    /* Contact & map */
-
-    #contact {
-      background: #f9fafc;
-    }
-
-    .contact-grid {
-      display: grid;
-      grid-template-columns: minmax(0, 1.25fr) minmax(0, 1.15fr);
-      gap: 2.25rem;
-      align-items: start;
-    }
-
-    .contact-details {
-      font-size: 0.95rem;
-      color: var(--text-muted);
-    }
-
-    .contact-details h3 {
-      margin-top: 0;
-      font-size: 1.1rem;
-      color: var(--text-main);
-    }
-
-    .contact-details address {
-      font-style: normal;
-      margin-bottom: 1rem;
-    }
-
-    .contact-details strong {
-      color: var(--text-main);
-    }
-
-    .contact-badges {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.5rem;
-      margin-top: 1rem;
-    }
-
-    .badge {
-      font-size: 0.8rem;
-      padding: 0.25rem 0.6rem;
-      border-radius: 999px;
-      background: #e0f2ff;
-      color: #00507e;
-    }
-
-    form {
-      background: #fff;
-      padding: 1.25rem 1.4rem 1.4rem;
-      border-radius: var(--radius);
-      box-shadow: var(--shadow);
-      font-size: 0.9rem;
-    }
-
-    .form-row {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0,1fr));
-      gap: 0.9rem;
-    }
-
-    .form-group {
-      margin-bottom: 0.9rem;
-    }
-
-    label {
-      display: block;
-      margin-bottom: 0.25rem;
-      font-size: 0.82rem;
-      color: var(--text-muted);
-    }
-
-    input,
-    textarea {
-      width: 100%;
-      padding: 0.55rem 0.6rem;
-      border-radius: 6px;
-      border: 1px solid #d0d7e2;
-      font-family: inherit;
-      font-size: 0.9rem;
-      transition: border-color 0.15s ease, box-shadow 0.15s ease;
-    }
-
-    input:focus,
-    textarea:focus {
-      outline: none;
-      border-color: var(--primary);
-      box-shadow: 0 0 0 2px rgba(0,119,182,0.12);
-    }
-
-    textarea {
-      resize: vertical;
-      min-height: 130px;
-    }
-
-    .form-footer {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 0.75rem;
-      margin-top: 0.4rem;
-      font-size: 0.8rem;
-      color: var(--text-muted);
-    }
-
-    .form-note {
-      max-width: 270px;
-    }
-
-    .map-wrapper {
-      margin-top: 1.5rem;
-      border-radius: var(--radius);
-      overflow: hidden;
-      box-shadow: var(--shadow);
-      border: 1px solid #dbe2ec;
-    }
-
-    .map-wrapper iframe {
-      border: none;
-      width: 100%;
-      height: 260px;
-    }
-
-    footer {
-      padding: 1.75rem 1.25rem 2.25rem;
-      border-top: 1px solid #e3e7ee;
-      font-size: 0.8rem;
-      color: var(--text-muted);
-    }
-
-    .footer-inner {
-      max-width: var(--max-width);
-      margin: 0 auto;
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      gap: 0.75rem;
-      align-items: center;
-    }
-
-    /* Responsive */
-
+    #contact { background: #f9fafc; }
+    .contact-grid { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1.15fr); gap: 2.25rem; align-items: start; }
+    .contact-details { font-size: 0.95rem; color: var(--text-muted); }
+    .contact-details h3 { margin-top: 0; font-size: 1.1rem; color: var(--text-main); }
+    .contact-details address { font-style: normal; margin-bottom: 1rem; }
+    .contact-details strong { color: var(--text-main); }
+    .contact-badges { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 1rem; }
+    .badge { font-size: 0.8rem; padding: 0.25rem 0.6rem; border-radius: 999px; background: #e0f2ff; color: #00507e; }
+    form { background: #fff; padding: 1.25rem 1.4rem 1.4rem; border-radius: var(--radius); box-shadow: var(--shadow); font-size: 0.9rem; }
+    .form-row { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 0.9rem; }
+    .form-group { margin-bottom: 0.9rem; }
+    label { display: block; margin-bottom: 0.25rem; font-size: 0.82rem; color: var(--text-muted); }
+    input, textarea { width: 100%; padding: 0.55rem 0.6rem; border-radius: 6px; border: 1px solid #d0d7e2; font-family: inherit; font-size: 0.9rem; transition: border-color 0.15s ease, box-shadow 0.15s ease; }
+    input:focus, textarea:focus { outline: none; border-color: var(--primary); box-shadow: 0 0 0 2px rgba(0,119,182,0.12); }
+    textarea { resize: vertical; min-height: 130px; }
+    .form-footer { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.75rem; margin-top: 0.4rem; font-size: 0.8rem; color: var(--text-muted); }
+    .form-note { max-width: 270px; }
+    .map-wrapper { margin-top: 1.5rem; border-radius: var(--radius); overflow: hidden; box-shadow: var(--shadow); border: 1px solid #dbe2ec; }
+    .map-wrapper iframe { border: none; width: 100%; height: 260px; }
+    footer { padding: 1.75rem 1.25rem 2.25rem; border-top: 1px solid #e3e7ee; font-size: 0.8rem; color: var(--text-muted); }
+    .footer-inner { max-width: var(--max-width); margin: 0 auto; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.75rem; align-items: center; }
     @media (max-width: 900px) {
-      .about-grid,
-      .cards-grid,
-      .contact-grid,
-      .feature-grid {
-        grid-template-columns: minmax(0,1fr);
-      }
-
-      .cards-grid {
-        grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
-      }
+      .about-grid, .contact-grid { grid-template-columns: minmax(0,1fr); }
+      .cards-grid { grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); }
       .feature-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .about-keypoints { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-
-      .about-card {
-        order: -1;
-      }
+      .about-card { order: -1; }
     }
-
     @media (max-width: 720px) {
-      .nav-tagline {
-        display: none;
-      }
-
-      .nav-toggle {
-        display: block;
-      }
-
-      .nav-links {
-        position: absolute;
-        inset-inline: 0;
-        top: 100%;
-        background: rgba(255,255,255,0.98);
-        border-bottom: 1px solid #e3e7ee;
-        padding: 0.65rem 1.25rem 0.9rem;
-        flex-direction: column;
-        align-items: flex-start;
-        gap: 0.65rem;
-        transform-origin: top;
-        transform: scaleY(0);
-        opacity: 0;
-        pointer-events: none;
-        transition: transform 0.18s ease, opacity 0.18s ease;
-      }
-
-      .nav-links.open {
-        transform: scaleY(1);
-        opacity: 1;
-        pointer-events: auto;
-      }
-
-      .nav-cta {
-        width: 100%;
-        text-align: center;
-        padding-block: 0.55rem;
-      }
-
-      .hero-inner {
-        padding-top: 4.25rem;
-      }
-
-      section {
-        padding-block: 2.75rem;
-      }
-
-      .form-row,
-      .places-grid {
-        grid-template-columns: minmax(0,1fr);
-      }
-
-      .map-wrapper iframe {
-        height: 220px;
-      }
+      .nav-tagline { display: none; }
+      .nav-toggle { display: block; }
+      .nav-links { position: absolute; inset-inline: 0; top: 100%; background: rgba(255,255,255,0.98); border-bottom: 1px solid #e3e7ee; padding: 0.65rem 1.25rem 0.9rem; flex-direction: column; align-items: flex-start; gap: 0.65rem; transform-origin: top; transform: scaleY(0); opacity: 0; pointer-events: none; transition: transform 0.18s ease, opacity 0.18s ease; }
+      .nav-links.open { transform: scaleY(1); opacity: 1; pointer-events: auto; }
+      .nav-cta { width: 100%; text-align: center; padding-block: 0.55rem; }
+      .hero-inner { padding-top: 4.25rem; }
+      section { padding-block: 2.75rem; }
+      .form-row, .places-grid { grid-template-columns: minmax(0,1fr); }
+      .map-wrapper iframe { height: 220px; }
+      .gallery-property-heading { display: block; }
+      .gallery-property-heading p { margin-top: .25rem; }
     }
-
     @media (max-width: 480px) {
-      .about-keypoints { grid-template-columns: 1fr; }
-      .hero {
-        min-height: 72vh;
-      }
-
-      .hero-subtitle {
-        font-size: 0.95rem;
-      }
+      .about-keypoints, .feature-grid { grid-template-columns: 1fr; }
+      .hero { min-height: 72vh; }
+      .hero-subtitle { font-size: 0.95rem; }
     }
   </style>
 </head>
 <body>
   <header>
     <div class="nav">
-      <div>
-        <div class="nav-brand">Dovehouses</div>
-        <div class="nav-tagline">Self‑catering accommodation in Redcar</div>
-      </div>
+      <div><div class="nav-brand">Dovehouses</div><div class="nav-tagline">Self‑catering accommodation in Redcar</div></div>
       <button class="nav-toggle" aria-label="Toggle navigation" id="navToggle">☰</button>
       <nav class="nav-links" id="navLinks">
-        <a href="#about">About</a>
-        <a href="#gallery">Photos</a>
-        <a href="#facilities">Facilities</a>
-        <a href="#explore">Explore Redcar</a>
-        <a href="#reviews">Guest reviews</a>
-        <a href="#contact">Contact</a>
-        <a href="https://www.booking.com/hotel/gb/dovehouse-redcar.en-gb.html"
-           target="_blank" rel="noopener">
-          Book online
-        </a>
+        <a href="#about">About</a><a href="#gallery">Photos</a><a href="#facilities">Facilities</a><a href="#explore">Explore Redcar</a><a href="#reviews">Guest reviews</a><a href="#contact">Contact</a>
+        <a href="https://www.booking.com/hotel/gb/dovehouse-redcar.en-gb.html" target="_blank" rel="noopener">Book online</a>
         <a href="#contact" class="nav-cta">Enquiry form</a>
       </nav>
     </div>
   </header>
-
   <main>
-    <!-- HERO -->
     <section class="hero">
       <img src="hero-redcar-beach.jpg" alt="Redcar beach and promenade" />
       <div class="hero-inner">
-        <div class="hero-badge">
-          <span>Family‑run</span>
-          · Large self‑catering house with private driveway parking near Redcar seafront
-        </div>
+        <div class="hero-badge"><span>Family‑run</span> · Large self‑catering house with private driveway parking near Redcar seafront</div>
         <h1 class="hero-title">Spacious self‑catering stay on the North Yorkshire coast</h1>
-        <p class="hero-subtitle">
-          Comfortable accommodation for up to 8 guests, with free Wi-Fi, a private garden and parking. Close to Redcar beach, town centre shops, Locke Park and local attractions.
-        </p>
+        <p class="hero-subtitle">Comfortable accommodation for up to 8 guests, with free Wi-Fi, a private garden and parking. Close to Redcar beach, town centre shops, Locke Park and local attractions.</p>
         <div class="hero-actions">
           <button class="btn-primary" data-scroll="#contact">Check availability</button>
           <button class="btn-outline" data-scroll="#about">Learn more</button>
@@ -816,32 +172,15 @@
         </div>
       </div>
     </section>
-
-    <!-- ABOUT -->
     <section id="about">
       <div class="section-inner">
-        <div class="section-heading">
-          <h2>About Dovehouses</h2>
-          <p>
-            Relax in a large, homely property with all the practical touches you need for a stress‑free break in Redcar.
-          </p>
-        </div>
-
+        <div class="section-heading"><h2>About Dovehouses</h2><p>Relax in a large, homely property with all the practical touches you need for a stress‑free break in Redcar.</p></div>
         <div class="about-grid">
           <div class="about-text">
-            <p>
-              Dovehouses self‑catering accommodation is family‑run, friendly and in a fantastic location near the town centre of Redcar. We can provide a large, comfortable home during your visit to the area, with everything you need for a long or short stay.
-            </p>
-            <p>
-              The house is spacious enough for up to 8 guests and includes gas central heating, televisions, a gas cooker, washing machine, dishwasher, microwave oven, fridge/freezer, iron and hair dryer. All of this is provided so you can relax and enjoy your holiday without worrying about missing essentials.
-            </p>
-            <p>
-              Gas and electricity are included in the price, and all bed linen is provided so there are no hidden charges or extra fees on arrival.
-            </p>
-            <p>
-              Situated nearby is Locke Park, which has a boating lake, bowling green, children's play area, tennis courts and beautiful flower beds. A Chinese takeaway restaurant is within about 150 metres, the beach and town centre are within easy walking distance, and a bus stop is situated right outside.
-            </p>
-          
+            <p>Dovehouses self‑catering accommodation is family‑run, friendly and in a fantastic location near the town centre of Redcar. We can provide a large, comfortable home during your visit to the area, with everything you need for a long or short stay.</p>
+            <p>The house is spacious enough for up to 8 guests and includes gas central heating, televisions, a gas cooker, washing machine, dishwasher, microwave oven, fridge/freezer, iron and hair dryer. All of this is provided so you can relax and enjoy your holiday without worrying about missing essentials.</p>
+            <p>Gas and electricity are included in the price, and all bed linen is provided so there are no hidden charges or extra fees on arrival.</p>
+            <p>Situated nearby is Locke Park, which has a boating lake, bowling green, children's play area, tennis courts and beautiful flower beds. A Chinese takeaway restaurant is within about 150 metres, the beach and town centre are within easy walking distance, and a bus stop is situated right outside.</p>
             <div class="about-keypoints" aria-label="Dovehouses highlights">
               <div class="about-chip"><span class="about-chip-icon" aria-hidden="true">👨‍👩‍👧‍👦</span><span>Sleeps up to 8 guests</span></div>
               <div class="about-chip"><span class="about-chip-icon" aria-hidden="true">🏖️</span><span>Near beach & town centre</span></div>
@@ -854,80 +193,45 @@
               <div class="about-chip"><span class="about-chip-icon" aria-hidden="true">🐾</span><span>No pets</span></div>
             </div>
           </div>
-
           <aside class="about-card">
             <h3>At a glance</h3>
             <p><strong>Location:</strong> Central Redcar, short walk to the seafront, Locke Park and local shops.</p>
             <p><strong>Bedrooms:</strong> Four bedrooms with flexible sleeping arrangements for families and groups.</p>
-            <p><strong>Bathrooms:</strong> Two bathrooms.</p>
-            <p><strong>Parking:</strong> Private on-site parking.</p>
-            <p><strong>Family facilities:</strong> A cot and highchair are available.</p>
+            <p><strong>Bathrooms:</strong> Two bathrooms.</p><p><strong>Parking:</strong> Private on-site parking.</p><p><strong>Family facilities:</strong> A cot and highchair are available.</p>
             <p><strong>Great for:</strong> School holidays, visiting family, race days, walking the Cleveland Way and exploring the North Yorkshire coast.</p>
           </aside>
         </div>
       </div>
     </section>
-
-    <!-- EXISTING HOMEPAGE PHOTOS: keep these three cards and their descriptions -->
+    <!-- Keep the three original homepage photographs and descriptions unchanged. -->
     <section id="inside">
       <div class="section-inner">
-        <div class="section-heading">
-          <h2>Inside the house</h2>
-          <p>
-            Take a closer look around Dovehouses. Select any photograph to view it larger.
-          </p>
-        </div>
-
+        <div class="section-heading"><h2>Inside the house</h2><p>Take a closer look around Dovehouses. Select any photograph to view it larger.</p></div>
         <div class="cards-grid">
-          <article class="card">
-            <img src="living-room.jpg" alt="Back garden at Dovehouses with swings" loading="lazy" tabindex="0" role="button" aria-label="Enlarge photograph: back garden at Dovehouses" />
-            <div class="card-body">
-              <h3>Back garden</h3>
-              <p>Enclosed lawn with swings and space for children to play safely.</p>
-              <p>A quiet spot to sit outside, relax with a drink, or let the kids burn off energy.</p>
-            </div>
-          </article>
-
-          <article class="card">
-            <img src="house-exterior.jpg" alt="Front view of Dovehouses in Redcar" loading="lazy" tabindex="0" role="button" aria-label="Enlarge photograph: front of Dovehouses" />
-            <div class="card-body">
-              <h3>Spacious home</h3>
-              <p>Traditional Redcar house with room for up to eight guests across four bedrooms.</p>
-              <p>Easy access to Redcar centre, racecourse and coastal walks, with a bus stop right outside.</p>
-            </div>
-          </article>
-
-          <article class="card">
-            <img src="kitchen-diner.jpg" alt="Kitchen and dining area set up for self‑catering stays" loading="lazy" tabindex="0" role="button" aria-label="Enlarge photograph: kitchen and dining area" />
-            <div class="card-body">
-              <h3>Kitchen & dining</h3>
-              <p>Fully equipped kitchen with gas cooker, dishwasher, fridge/freezer, microwave and washing machine for longer stays.</p>
-              <p>Bright dining area for shared meals and planning days out.</p>
-            </div>
-          </article>
+          <article class="card"><img src="living-room.jpg" alt="Back garden at Dovehouses with swings" loading="lazy" tabindex="0" role="button" aria-label="Enlarge photograph: back garden at Dovehouses" /><div class="card-body"><h3>Back garden</h3><p>Enclosed lawn with swings and space for children to play safely.</p><p>A quiet spot to sit outside, relax with a drink, or let the kids burn off energy.</p></div></article>
+          <article class="card"><img src="house-exterior.jpg" alt="Front view of Dovehouses in Redcar" loading="lazy" tabindex="0" role="button" aria-label="Enlarge photograph: front of Dovehouses" /><div class="card-body"><h3>Spacious home</h3><p>Traditional Redcar house with room for up to eight guests across four bedrooms.</p><p>Easy access to Redcar centre, racecourse and coastal walks, with a bus stop right outside.</p></div></article>
+          <article class="card"><img src="kitchen-diner.jpg" alt="Kitchen and dining area set up for self‑catering stays" loading="lazy" tabindex="0" role="button" aria-label="Enlarge photograph: kitchen and dining area" /><div class="card-body"><h3>Kitchen & dining</h3><p>Fully equipped kitchen with gas cooker, dishwasher, fridge/freezer, microwave and washing machine for longer stays.</p><p>Bright dining area for shared meals and planning days out.</p></div></article>
         </div>
       </div>
     </section>
-
-    <!-- AUTOMATIC PHOTO GALLERY: images are loaded from the GitHub /gallery folder -->
+    <!-- Additional photos are split into two galleries based on 13/15 in each filename. -->
     <section id="gallery" class="gallery-section">
       <div class="section-inner">
-        <div class="section-heading">
-          <h2>Photo gallery</h2>
-          <p>More photographs of Dovehouses. New photos added to our gallery folder will appear here automatically.</p>
-        </div>
+        <div class="section-heading"><h2>Photo galleries</h2><p>Browse photographs of each property. New photos appear automatically when uploaded to the GitHub gallery folder with 13 or 15 in the filename.</p></div>
         <p class="gallery-status" id="galleryStatus" aria-live="polite">Loading photographs…</p>
-        <div class="cards-grid gallery-extra" id="dynamicGallery" aria-label="Additional photographs"></div>
+        <div class="gallery-property" id="house13Section">
+          <div class="gallery-property-heading"><h3>Dovehouse No. 13</h3><p>Photographs of property number 13</p></div>
+          <div class="cards-grid gallery-extra" id="gallery13"></div>
+        </div>
+        <div class="gallery-property" id="house15Section">
+          <div class="gallery-property-heading"><h3>Dovehouse No. 15</h3><p>Photographs of property number 15</p></div>
+          <div class="cards-grid gallery-extra" id="gallery15"></div>
+        </div>
       </div>
     </section>
-
-    <!-- FACILITIES -->
     <section id="facilities">
       <div class="section-inner">
-        <div class="section-heading">
-          <h2>Facilities & amenities</h2>
-          <p>Practical comforts for families, friends and longer stays on the North Yorkshire coast.</p>
-        </div>
+        <div class="section-heading"><h2>Facilities & amenities</h2><p>Practical comforts for families, friends and longer stays on the North Yorkshire coast.</p></div>
         <div class="feature-grid">
           <div class="feature-item"><span class="feature-icon" aria-hidden="true">🛏️</span><strong>Four bedrooms</strong><span>Space for up to eight guests.</span></div>
           <div class="feature-item"><span class="feature-icon" aria-hidden="true">🚿</span><strong>Two bathrooms</strong><span>Extra convenience for groups.</span></div>
@@ -941,14 +245,9 @@
         <div class="info-strip"><strong>Please note:</strong> Dovehouses is a pet-free property. Bed linen, gas and electricity are included.</div>
       </div>
     </section>
-
-    <!-- LOCAL AREA -->
     <section id="explore">
       <div class="section-inner">
-        <div class="section-heading">
-          <h2>Explore Redcar & the coast</h2>
-          <p>Dovehouses makes a convenient base for enjoying the seaside, local green spaces and the wider North Yorkshire coast.</p>
-        </div>
+        <div class="section-heading"><h2>Explore Redcar & the coast</h2><p>Dovehouses makes a convenient base for enjoying the seaside, local green spaces and the wider North Yorkshire coast.</p></div>
         <div class="places-grid">
           <article class="place-card"><h3>Redcar Beach & seafront</h3><p>Enjoy the sandy beach, sea air and promenade, with the town centre close by.</p></article>
           <article class="place-card"><h3>Locke Park</h3><p>A lovely local park with a boating lake, bowling green, children's play area, tennis courts and gardens.</p></article>
@@ -960,204 +259,72 @@
         <div class="info-strip">Need help planning your visit? <a href="#contact" style="color:var(--primary);text-decoration:underline;">Contact us</a> and we'll be happy to answer questions about the area.</div>
       </div>
     </section>
-
-
-    <!-- GUEST REVIEWS -->
     <section id="reviews">
       <div class="section-inner">
-        <div class="section-heading">
-          <h2>Guest reviews</h2>
-          <p>Thinking about staying at Dovehouses? Read feedback from guests who have stayed with us.</p>
-        </div>
-        <div class="reviews-panel">
-          <div class="reviews-mark" aria-hidden="true">★</div>
-          <h3>See what our guests say</h3>
-          <p>For the latest guest comments and the current review score, visit our verified property listing on Booking.com.</p>
-          <a class="booking-link" href="https://www.booking.com/hotel/gb/dovehouse-redcar.en-gb.html#tab-reviews" target="_blank" rel="noopener">Read guest reviews on Booking.com <span aria-hidden="true">↗</span></a>
-          <span class="reviews-note">Reviews and ratings are shown on Booking.com so you can read the original guest feedback.</span>
-        </div>
+        <div class="section-heading"><h2>Guest reviews</h2><p>Thinking about staying at Dovehouses? Read feedback from guests who have stayed with us.</p></div>
+        <div class="reviews-panel"><div class="reviews-mark" aria-hidden="true">★</div><h3>See what our guests say</h3><p>For the latest guest comments and the current review score, visit our verified property listing on Booking.com.</p><a class="booking-link" href="https://www.booking.com/hotel/gb/dovehouse-redcar.en-gb.html#tab-reviews" target="_blank" rel="noopener">Read guest reviews on Booking.com <span aria-hidden="true">↗</span></a><span class="reviews-note">Reviews and ratings are shown on Booking.com so you can read the original guest feedback.</span></div>
       </div>
     </section>
-
-    <!-- CONTACT -->
     <section id="contact">
       <div class="section-inner">
-        <div class="section-heading">
-          <h2>Contact & bookings</h2>
-          <p>
-            Get in touch to check dates, prices or ask any questions about staying at Dovehouses.
-          </p>
-        </div>
-
+        <div class="section-heading"><h2>Contact & bookings</h2><p>Get in touch to check dates, prices or ask any questions about staying at Dovehouses.</p></div>
         <div class="contact-grid">
           <div class="contact-details">
             <h3>Address</h3>
-            <address>
-              Dovehouses<br />
-              13 Kirkleathlam Lane<br />
-              15 Kirkleathlam Lane<br />
-              Redcar, North Yorkshire<br />
-              TS10 1NS<br />
-              England
-            </address>
-            
-            <p>
-              <strong>Phone:</strong> <a href="tel:+447999705020">+44 7999 705020</a><br />
-              <strong>Alternate:</strong> <a href="tel:+447939445446">+44 7939 445446</a><br />
-              <strong>Email:</strong> <a href="mailto:the-mcgoverns@outlook.com">the-mcgoverns@outlook.com</a>
-            </p>
-
-            <p>
-              <strong>Bookings & pricing:</strong><br />
-              Bookings are usually Saturday to Saturday. Check-in is from 3:00pm and check-out is by 10:00am, where possible, so the house can be prepared for the next guests. One-week rental starts from around £450, with bookings confirmed on receipt of one third of the full rental and the balance due on arrival. Please contact us to confirm current prices and availability.
-            </p>
-
-            <p>
-              <strong>Good to know:</strong><br />
-              Free Wi-Fi · Two bathrooms · Private garden · Private parking · Cot and highchair available · No pets.<br />
-              Check-in from 3:00pm · Check-out by 10:00am.
-            </p>
-
-            <p>
-              <strong>More information & online bookings:</strong><br />
-              <a href="https://teesvalley-ca.gov.uk/visit/where-to-stay/accommodation/dovehouses/" target="_blank" rel="noopener">
-                Tees Valley visitor information page
-              </a><br />
-              <a href="https://www.booking.com/hotel/gb/dovehouse-redcar.en-gb.html" target="_blank" rel="noopener">
-                Dovehouses page on Booking.com
-              </a>
-            </p>
-
-            <div class="contact-badges">
-              <span class="badge">Family‑run accommodation</span>
-              <span class="badge">Ideal for families & groups</span>
-              <span class="badge">Near Redcar seafront</span>
-              <span class="badge">Free Wi-Fi</span>
-              <span class="badge">Pet-free property</span>
-            </div>
-
-            <div class="map-wrapper">
-              <iframe
-                loading="lazy"
-                referrerpolicy="no-referrer-when-downgrade"
-                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d773.2854245153563!2d-1.084501464700609!3d54.612270576898865!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x487ef01902e0f66f%3A0x5f727e819f2bff32!2s%22Dovehouses%22%20(Self-Catering%20Holiday%20Homes%20in%20Redcar).!5e1!3m2!1sen!2suk!4v1798559307811!5m2!1sen!2suk"
-                aria-label="Map showing Dovehouses in Redcar"
-              ></iframe>
-            </div>
+            <address>Dovehouses<br />13 Kirkleathlam Lane<br />15 Kirkleathlam Lane<br />Redcar, North Yorkshire<br />TS10 1NS<br />England</address>
+            <p><strong>Phone:</strong> <a href="tel:+447999705020">+44 7999 705020</a><br /><strong>Alternate:</strong> <a href="tel:+447939445446">+44 7939 445446</a><br /><strong>Email:</strong> <a href="mailto:the-mcgoverns@outlook.com">the-mcgoverns@outlook.com</a></p>
+            <p><strong>Bookings & pricing:</strong><br />Bookings are usually Saturday to Saturday. Check-in is from 3:00pm and check-out is by 10:00am, where possible, so the house can be prepared for the next guests. One-week rental starts from around £450, with bookings confirmed on receipt of one third of the full rental and the balance due on arrival. Please contact us to confirm current prices and availability.</p>
+            <p><strong>Good to know:</strong><br />Free Wi-Fi · Two bathrooms · Private garden · Private parking · Cot and highchair available · No pets.<br />Check-in from 3:00pm · Check-out by 10:00am.</p>
+            <p><strong>More information & online bookings:</strong><br /><a href="https://teesvalley-ca.gov.uk/visit/where-to-stay/accommodation/dovehouses/" target="_blank" rel="noopener">Tees Valley visitor information page</a><br /><a href="https://www.booking.com/hotel/gb/dovehouse-redcar.en-gb.html" target="_blank" rel="noopener">Dovehouses page on Booking.com</a></p>
+            <div class="contact-badges"><span class="badge">Family‑run accommodation</span><span class="badge">Ideal for families & groups</span><span class="badge">Near Redcar seafront</span><span class="badge">Free Wi-Fi</span><span class="badge">Pet-free property</span></div>
+            <div class="map-wrapper"><iframe loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d773.2854245153563!2d-1.084501464700609!3d54.612270576898865!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x487ef01902e0f66f%3A0x5f727e819f2bff32!2s%22Dovehouses%22%20(Self-Catering%20Holiday%20Homes%20in%20Redcar).!5e1!3m2!1sen!2suk!4v1798559307811!5m2!1sen!2suk" aria-label="Map showing Dovehouses in Redcar"></iframe></div>
           </div>
-
           <div>
             <form id="contactForm">
-              <div class="form-row">
-                <div class="form-group">
-                  <label for="name">Name</label>
-                  <input id="name" name="name" type="text" required autocomplete="name" />
-                </div>
-                <div class="form-group">
-                  <label for="email">Email</label>
-                  <input id="email" name="email" type="email" required autocomplete="email" />
-                </div>
-              </div>
-
-              <div class="form-group">
-                <label for="phone">Phone (optional)</label>
-                <input id="phone" name="phone" type="tel" autocomplete="tel" />
-              </div>
-
-              <div class="form-group">
-                <label for="dates">Preferred dates</label>
-                <input id="dates" name="dates" type="text" placeholder="e.g. 12–19 August, 2 adults, 3 children" />
-              </div>
-
-              <div class="form-group">
-                <label for="message">Message</label>
-                <textarea id="message" name="message" required></textarea>
-              </div>
-
-              <div class="form-footer">
-                <button type="submit" class="btn-primary">Send enquiry</button>
-                <p class="form-note">
-                  Your message will be emailed to the owners, who will get back to you as soon as possible with availability and prices.
-                </p>
-              </div>
+              <div class="form-row"><div class="form-group"><label for="name">Name</label><input id="name" name="name" type="text" required autocomplete="name" /></div><div class="form-group"><label for="email">Email</label><input id="email" name="email" type="email" required autocomplete="email" /></div></div>
+              <div class="form-group"><label for="phone">Phone (optional)</label><input id="phone" name="phone" type="tel" autocomplete="tel" /></div>
+              <div class="form-group"><label for="dates">Preferred dates</label><input id="dates" name="dates" type="text" placeholder="e.g. 12–19 August, 2 adults, 3 children" /></div>
+              <div class="form-group"><label for="message">Message</label><textarea id="message" name="message" required></textarea></div>
+              <div class="form-footer"><button type="submit" class="btn-primary">Send enquiry</button><p class="form-note">Your message will be emailed to the owners, who will get back to you as soon as possible with availability and prices.</p></div>
             </form>
           </div>
         </div>
       </div>
     </section>
   </main>
-
-
-
-  <!-- Image viewer used by the Inside the house gallery -->
   <dialog class="photo-lightbox" id="photoLightbox" aria-label="Enlarged property photograph">
-    <div class="lightbox-toolbar">
-      <span id="lightboxCaption">Dovehouses photograph</span>
-      <button class="lightbox-close" type="button" id="lightboxClose" aria-label="Close enlarged photograph">Close ✕</button>
-    </div>
+    <div class="lightbox-toolbar"><span id="lightboxCaption">Dovehouses photograph</span><button class="lightbox-close" type="button" id="lightboxClose" aria-label="Close enlarged photograph">Close ✕</button></div>
     <img id="lightboxImage" src="" alt="" />
   </dialog>
-
-  <footer>
-    <div class="footer-inner">
-      <span>© <span id="year"></span> Dovehouses, Redcar.</span>
-      <span>Self‑catering holiday home near Redcar seafront, North Yorkshire coast.</span>
-    </div>
-  </footer>
-
+  <footer><div class="footer-inner"><span>© <span id="year"></span> Dovehouses, Redcar.</span><span>Self‑catering holiday home near Redcar seafront, North Yorkshire coast.</span></div></footer>
   <script>
-    // Mobile nav toggle
     const navToggle = document.getElementById("navToggle");
     const navLinks = document.getElementById("navLinks");
+    navToggle.addEventListener("click", () => navLinks.classList.toggle("open"));
 
-    navToggle.addEventListener("click", () => {
-      navLinks.classList.toggle("open");
-    });
-
-    // Smooth scroll buttons
     document.querySelectorAll("[data-scroll]").forEach(btn => {
       btn.addEventListener("click", e => {
         const target = document.querySelector(btn.dataset.scroll);
         if (!target) return;
         e.preventDefault();
-        const headerOffset = 70;
-        const rect = target.getBoundingClientRect();
-        const offset = rect.top + window.pageYOffset - headerOffset;
+        const offset = target.getBoundingClientRect().top + window.pageYOffset - 70;
         window.scrollTo({ top: offset, behavior: "smooth" });
         navLinks.classList.remove("open");
       });
     });
 
-    // Simple client-side "send" – opens mail client with prefilled body
     document.getElementById("contactForm").addEventListener("submit", e => {
       e.preventDefault();
       const form = e.target;
-      const name = form.name.value.trim();
-      const email = form.email.value.trim();
-      const phone = form.phone.value.trim();
-      const dates = form.dates.value.trim();
-      const message = form.message.value.trim();
-
-      const bodyLines = [
-        `Name: ${name}`,
-        `Email: ${email}`,
-        phone ? `Phone: ${phone}` : "",
-        dates ? `Preferred dates: ${dates}` : "",
-        "",
-        "Message:",
-        message
-      ].filter(Boolean);
-
-      const mailto = `mailto:the-mcgoverns@outlook.com?subject=${encodeURIComponent(
-        "Dovehouses enquiry from website"
-      )}&body=${encodeURIComponent(bodyLines.join("\n"))}`;
-
-      window.location.href = mailto;
+      const name = form.elements.name.value.trim();
+      const email = form.elements.email.value.trim();
+      const phone = form.elements.phone.value.trim();
+      const dates = form.elements.dates.value.trim();
+      const message = form.elements.message.value.trim();
+      const bodyLines = [`Name: ${name}`, `Email: ${email}`, phone ? `Phone: ${phone}` : "", dates ? `Preferred dates: ${dates}` : "", "", "Message:", message].filter(Boolean);
+      window.location.href = `mailto:the-mcgoverns@outlook.com?subject=${encodeURIComponent("Dovehouses enquiry from website")}&body=${encodeURIComponent(bodyLines.join("\n"))}`;
     });
 
-
-
-    // Enlarge gallery photographs in an accessible lightbox.
     const photoLightbox = document.getElementById("photoLightbox");
     const lightboxImage = document.getElementById("lightboxImage");
     const lightboxCaption = document.getElementById("lightboxCaption");
@@ -1167,14 +334,10 @@
       lightboxImage.src = image.currentSrc || image.src;
       lightboxImage.alt = image.alt;
       lightboxCaption.textContent = image.alt || "Dovehouses photograph";
-      if (typeof photoLightbox.showModal === "function") {
-        photoLightbox.showModal();
-      } else {
-        window.open(lightboxImage.src, "_blank", "noopener");
-      }
+      if (typeof photoLightbox.showModal === "function") photoLightbox.showModal();
+      else window.open(lightboxImage.src, "_blank", "noopener");
     }
 
-    // Event delegation keeps both the original and automatically loaded photos clickable.
     ["inside", "gallery"].forEach(sectionId => {
       const section = document.getElementById(sectionId);
       section.addEventListener("click", event => {
@@ -1190,64 +353,84 @@
       });
     });
 
-    // Load every supported image placed in /gallery in this public GitHub repository.
-    // No access token is needed because the repository is public.
+    // Classify gallery photos by a house number in their filename.
+    // Examples: Bedroom13.JPG, Living-Room15.JPG, House-13-Kitchen.jpg.
     async function loadAdditionalGalleryPhotos() {
       const status = document.getElementById("galleryStatus");
-      const gallery = document.getElementById("dynamicGallery");
+      const gallery13 = document.getElementById("gallery13");
+      const gallery15 = document.getElementById("gallery15");
       const apiUrl = "https://api.github.com/repos/Oldguv/dovehouses/contents/gallery?ref=main";
       const imageExtensions = /\.(jpe?g|png|webp|gif|avif)$/i;
 
+      function houseNumber(filename) {
+        const stem = filename.replace(/\.[^.]+$/, "");
+        // Accept house13, house-13, house_13, bedroom13 and bedroom-13 patterns.
+        const match13 = /(?:house[\s_-]*)?13$/i.test(stem) || /(?:^|[-_\s])13(?:$|[-_\s])/i.test(stem);
+        const match15 = /(?:house[\s_-]*)?15$/i.test(stem) || /(?:^|[-_\s])15(?:$|[-_\s])/i.test(stem);
+        if (match13 && !match15) return "13";
+        if (match15 && !match13) return "15";
+        return null;
+      }
+
+      function addPhoto(file, target, house) {
+        const title = file.name.replace(/\.[^.]+$/, "").replace(/[-_]+/g, " ").replace(/\b\w/g, c => c.toUpperCase());
+        const article = document.createElement("article");
+        article.className = "card";
+        const img = document.createElement("img");
+        // Use GitHub's supplied download URL; this safely handles spaces and unusual filename characters.
+        img.src = file.download_url;
+        img.alt = `${title} at Dovehouse No. ${house}`;
+        img.loading = "lazy";
+        img.tabIndex = 0;
+        img.setAttribute("role", "button");
+        img.setAttribute("aria-label", `Enlarge photograph: ${title}`);
+        img.addEventListener("error", () => {
+          article.remove();
+          const count = target.querySelectorAll(".card").length;
+          if (count === 0) target.innerHTML = '<p class="gallery-empty">No photographs could be loaded for this property. Please check the image files in GitHub.</p>';
+        }, { once: true });
+        const body = document.createElement("div");
+        body.className = "card-body";
+        const heading = document.createElement("h3");
+        heading.textContent = title;
+        body.appendChild(heading);
+        article.append(img, body);
+        target.appendChild(article);
+      }
+
       try {
-        const response = await fetch(apiUrl, { headers: { Accept: "application/vnd.github+json" }, cache: "no-store" });
-        if (!response.ok) throw new Error(response.status === 404 ? "The gallery folder has not been created yet." : `GitHub returned ${response.status}.`);
-        const files = await response.json();
-        const photos = files
-          .filter(file => file.type === "file" && imageExtensions.test(file.name))
-          .sort((a, b) => a.name.localeCompare(b.name, undefined, { numeric: true, sensitivity: "base" }));
-
-        if (!photos.length) {
-          status.textContent = "More photographs will appear here when they are added to the gallery folder.";
-          return;
-        }
-
-        photos.forEach(file => {
-          const title = file.name
-            .replace(/\.[^.]+$/, "")
-            .replace(/[-_]+/g, " ")
-            .replace(/\b\w/g, character => character.toUpperCase());
-          const article = document.createElement("article");
-          article.className = "card";
-          const img = document.createElement("img");
-          img.src = `https://raw.githubusercontent.com/Oldguv/dovehouses/main/gallery/${encodeURIComponent(file.name).replace(/%2F/g, "/")}`;
-          img.alt = `${title} at Dovehouses`;
-          img.loading = "lazy";
-          img.tabIndex = 0;
-          img.setAttribute("role", "button");
-          img.setAttribute("aria-label", `Enlarge photograph: ${title}`);
-          const body = document.createElement("div");
-          body.className = "card-body";
-          const heading = document.createElement("h3");
-          heading.textContent = title;
-          body.appendChild(heading);
-          article.append(img, body);
-          gallery.appendChild(article);
+        const response = await fetch(apiUrl, {
+          headers: { Accept: "application/vnd.github+json" },
+          cache: "no-store"
         });
-        status.textContent = `${photos.length} additional photograph${photos.length === 1 ? "" : "s"}.`;
+        if (!response.ok) throw new Error(`GitHub returned ${response.status}`);
+        const files = await response.json();
+        if (!Array.isArray(files)) throw new Error("GitHub did not return a folder listing.");
+
+        const photos = files.filter(file => file.type === "file" && imageExtensions.test(file.name));
+        const photos13 = photos.filter(file => houseNumber(file.name) === "13");
+        const photos15 = photos.filter(file => houseNumber(file.name) === "15");
+        const unlabelled = photos.length - photos13.length - photos15.length;
+
+        const sortPhotos = list => list.sort((a, b) => a.name.localeCompare(b.name, undefined, { numeric: true, sensitivity: "base" }));
+        sortPhotos(photos13).forEach(file => addPhoto(file, gallery13, "13"));
+        sortPhotos(photos15).forEach(file => addPhoto(file, gallery15, "15"));
+
+        if (!photos13.length) gallery13.innerHTML = '<p class="gallery-empty">No No. 13 photos found. Include “13” at the end of the filename, e.g. Bedroom13.JPG.</p>';
+        if (!photos15.length) gallery15.innerHTML = '<p class="gallery-empty">No No. 15 photos found. Include “15” at the end of the filename, e.g. Bedroom15.JPG.</p>';
+
+        status.textContent = `${photos13.length} photo(s) for No. 13 and ${photos15.length} photo(s) for No. 15.${unlabelled ? ` ${unlabelled} photo(s) were not shown because their filenames do not clearly identify house 13 or 15.` : ""}`;
       } catch (error) {
-        console.info("Additional Dovehouses gallery photos are not available yet:", error);
-        status.textContent = "Add your photographs to the gallery folder in GitHub and they will appear here automatically.";
+        console.error("Could not load Dovehouses gallery:", error);
+        status.textContent = "The photo galleries could not be loaded. Please try again later.";
+        gallery13.innerHTML = '<p class="gallery-empty">Photos are temporarily unavailable.</p>';
+        gallery15.innerHTML = '<p class="gallery-empty">Photos are temporarily unavailable.</p>';
       }
     }
 
     loadAdditionalGalleryPhotos();
-
     lightboxClose.addEventListener("click", () => photoLightbox.close());
-    photoLightbox.addEventListener("click", event => {
-      if (event.target === photoLightbox) photoLightbox.close();
-    });
-
-    // Dynamic year in footer
+    photoLightbox.addEventListener("click", event => { if (event.target === photoLightbox) photoLightbox.close(); });
     document.getElementById("year").textContent = new Date().getFullYear();
   </script>
 </body>
