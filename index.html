@@ -480,6 +480,46 @@
       background: rgba(255,255,255,0.15);
     }
 
+    /* Facilities and local area */
+    #facilities { background: var(--bg-light); }
+    .feature-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 1rem;
+    }
+    .feature-item {
+      background: #fff;
+      border: 1px solid #e1e7ef;
+      border-radius: var(--radius);
+      padding: 1.1rem;
+      min-height: 112px;
+    }
+    .feature-item strong { display: block; margin-bottom: .25rem; color: var(--text-main); }
+    .feature-item span { color: var(--text-muted); font-size: .86rem; }
+    .feature-icon { display: block; font-size: 1.35rem; margin-bottom: .35rem; }
+    .info-strip {
+      margin-top: 1.5rem;
+      padding: 1rem 1.2rem;
+      background: #fff;
+      border-left: 4px solid var(--accent);
+      border-radius: 6px;
+      color: var(--text-muted);
+    }
+    #explore { background: #fff; }
+    .places-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1rem;
+    }
+    .place-card {
+      border: 1px solid #e1e7ef;
+      border-radius: var(--radius);
+      padding: 1.2rem;
+      background: #fff;
+    }
+    .place-card h3 { margin: 0 0 .35rem; font-size: 1.05rem; }
+    .place-card p { margin: 0; color: var(--text-muted); font-size: .9rem; }
+
     /* Contact & map */
 
     #contact {
@@ -627,13 +667,15 @@
     @media (max-width: 900px) {
       .about-grid,
       .cards-grid,
-      .contact-grid {
+      .contact-grid,
+      .feature-grid {
         grid-template-columns: minmax(0,1fr);
       }
 
       .cards-grid {
         grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
       }
+      .feature-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 
       .about-card {
         order: -1;
@@ -686,7 +728,8 @@
         padding-block: 2.75rem;
       }
 
-      .form-row {
+      .form-row,
+      .places-grid {
         grid-template-columns: minmax(0,1fr);
       }
 
@@ -716,7 +759,9 @@
       <button class="nav-toggle" aria-label="Toggle navigation" id="navToggle">☰</button>
       <nav class="nav-links" id="navLinks">
         <a href="#about">About</a>
-        <a href="#gallery">Inside</a>
+        <a href="#gallery">Photos</a>
+        <a href="#facilities">Facilities</a>
+        <a href="#explore">Explore Redcar</a>
         <a href="#reviews">Guest reviews</a>
         <a href="#contact">Contact</a>
         <a href="https://www.booking.com/hotel/gb/dovehouse-redcar.en-gb.html"
@@ -739,7 +784,7 @@
         </div>
         <h1 class="hero-title">Spacious self‑catering stay on the North Yorkshire coast</h1>
         <p class="hero-subtitle">
-          Comfortable accommodation for up to 8 guests, close to Redcar beach, town centre shops, Locke Park and attractions – perfect for family holidays and longer stays.
+          Comfortable accommodation for up to 8 guests, with free Wi-Fi, a private garden and parking. Close to Redcar beach, town centre shops, Locke Park and local attractions.
         </p>
         <div class="hero-actions">
           <button class="btn-primary" data-scroll="#contact">Check availability</button>
@@ -779,6 +824,11 @@
               <div class="about-chip">Near beach & town centre</div>
               <div class="about-chip">Fully equipped kitchen with dishwasher</div>
               <div class="about-chip">Gas, electric & linen included</div>
+              <div class="about-chip">Free Wi-Fi</div>
+              <div class="about-chip">Two bathrooms</div>
+              <div class="about-chip">Private garden & parking</div>
+              <div class="about-chip">Cot & highchair available</div>
+              <div class="about-chip">No pets</div>
             </div>
           </div>
 
@@ -786,7 +836,9 @@
             <h3>At a glance</h3>
             <p><strong>Location:</strong> Central Redcar, short walk to the seafront, Locke Park and local shops.</p>
             <p><strong>Bedrooms:</strong> Four bedrooms with flexible sleeping arrangements for families and groups.</p>
-            <p><strong>Parking:</strong> Ample parking on the private driveways in front of the house.</p>
+            <p><strong>Bathrooms:</strong> Two bathrooms.</p>
+            <p><strong>Parking:</strong> Private on-site parking.</p>
+            <p><strong>Family facilities:</strong> A cot and highchair are available.</p>
             <p><strong>Great for:</strong> School holidays, visiting family, race days, walking the Cleveland Way and exploring the North Yorkshire coast.</p>
           </aside>
         </div>
@@ -836,6 +888,47 @@
 
 
 
+    <!-- FACILITIES -->
+    <section id="facilities">
+      <div class="section-inner">
+        <div class="section-heading">
+          <h2>Facilities & amenities</h2>
+          <p>Practical comforts for families, friends and longer stays on the North Yorkshire coast.</p>
+        </div>
+        <div class="feature-grid">
+          <div class="feature-item"><span class="feature-icon" aria-hidden="true">🛏️</span><strong>Four bedrooms</strong><span>Space for up to eight guests.</span></div>
+          <div class="feature-item"><span class="feature-icon" aria-hidden="true">🚿</span><strong>Two bathrooms</strong><span>Extra convenience for groups.</span></div>
+          <div class="feature-item"><span class="feature-icon" aria-hidden="true">📶</span><strong>Free Wi-Fi</strong><span>Stay connected during your visit.</span></div>
+          <div class="feature-item"><span class="feature-icon" aria-hidden="true">🚗</span><strong>Private parking</strong><span>Parking available at the property.</span></div>
+          <div class="feature-item"><span class="feature-icon" aria-hidden="true">🌿</span><strong>Private garden</strong><span>Outdoor space to enjoy during your stay.</span></div>
+          <div class="feature-item"><span class="feature-icon" aria-hidden="true">🍽️</span><strong>Equipped kitchen</strong><span>Cooker, dishwasher, microwave and fridge/freezer.</span></div>
+          <div class="feature-item"><span class="feature-icon" aria-hidden="true">🧺</span><strong>Laundry facilities</strong><span>Washing machine and iron.</span></div>
+          <div class="feature-item"><span class="feature-icon" aria-hidden="true">👶</span><strong>Family essentials</strong><span>Cot and highchair available.</span></div>
+        </div>
+        <div class="info-strip"><strong>Please note:</strong> Dovehouses is a pet-free property. Bed linen, gas and electricity are included.</div>
+      </div>
+    </section>
+
+    <!-- LOCAL AREA -->
+    <section id="explore">
+      <div class="section-inner">
+        <div class="section-heading">
+          <h2>Explore Redcar & the coast</h2>
+          <p>Dovehouses makes a convenient base for enjoying the seaside, local green spaces and the wider North Yorkshire coast.</p>
+        </div>
+        <div class="places-grid">
+          <article class="place-card"><h3>Redcar Beach & seafront</h3><p>Enjoy the sandy beach, sea air and promenade, with the town centre close by.</p></article>
+          <article class="place-card"><h3>Locke Park</h3><p>A lovely local park with a boating lake, bowling green, children's play area, tennis courts and gardens.</p></article>
+          <article class="place-card"><h3>Redcar Racecourse</h3><p>A local attraction for race days and a popular reason to visit the area.</p></article>
+          <article class="place-card"><h3>Cleveland Way & coastal walks</h3><p>Explore walking routes and dramatic coastal scenery around this stretch of the Yorkshire coast.</p></article>
+          <article class="place-card"><h3>Saltburn-by-the-Sea</h3><p>Discover the neighbouring seaside town, its pier, beach and Victorian character.</p></article>
+          <article class="place-card"><h3>Redcar town centre</h3><p>Find local shops, cafés, takeaways and everyday essentials within easy reach.</p></article>
+        </div>
+        <div class="info-strip">Need help planning your visit? <a href="#contact" style="color:var(--primary);text-decoration:underline;">Contact us</a> and we'll be happy to answer questions about the area.</div>
+      </div>
+    </section>
+
+
     <!-- GUEST REVIEWS -->
     <section id="reviews">
       <div class="section-inner">
@@ -883,7 +976,13 @@
 
             <p>
               <strong>Bookings & pricing:</strong><br />
-              Bookings are usually Saturday to Saturday, with arrival after 3pm and departure by 10am where possible so the house can be prepared for the next guests. One‑week rental starts from around £450, with bookings confirmed on receipt of one third of the full rental and the balance due on arrival.
+              Bookings are usually Saturday to Saturday. Check-in is from 3:00pm and check-out is by 10:00am, where possible, so the house can be prepared for the next guests. One-week rental starts from around £450, with bookings confirmed on receipt of one third of the full rental and the balance due on arrival. Please contact us to confirm current prices and availability.
+            </p>
+
+            <p>
+              <strong>Good to know:</strong><br />
+              Free Wi-Fi · Two bathrooms · Private garden · Private parking · Cot and highchair available · No pets.<br />
+              Check-in from 3:00pm · Check-out by 10:00am.
             </p>
 
             <p>
@@ -900,6 +999,8 @@
               <span class="badge">Family‑run accommodation</span>
               <span class="badge">Ideal for families & groups</span>
               <span class="badge">Near Redcar seafront</span>
+              <span class="badge">Free Wi-Fi</span>
+              <span class="badge">Pet-free property</span>
             </div>
 
             <div class="map-wrapper">
