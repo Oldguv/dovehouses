@@ -4,6 +4,7 @@
   <meta charset="UTF-8" />
   <title>Dovehouses – Self‑catering in Redcar</title>
   <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="Dovehouses is a spacious, family-run self-catering holiday home in Redcar, sleeping up to eight guests near the beach and town centre." />
   <style>
     :root {
       --primary: #0077b6;
@@ -345,6 +346,140 @@
       color: var(--text-muted);
     }
 
+
+
+    /* Photo gallery enhancements */
+    .card img {
+      width: 100%;
+      cursor: zoom-in;
+      transition: transform 0.25s ease, filter 0.25s ease;
+    }
+
+    .card img:hover,
+    .card img:focus-visible {
+      filter: brightness(0.96);
+      outline: 3px solid var(--primary);
+      outline-offset: -3px;
+    }
+
+    .card-body {
+      flex: 1;
+    }
+
+    /* Guest reviews */
+    #reviews {
+      background: var(--bg-light);
+    }
+
+    .reviews-panel {
+      max-width: 760px;
+      margin: 0 auto;
+      padding: clamp(1.5rem, 4vw, 2.5rem);
+      background: #fff;
+      border: 1px solid #e1e7ef;
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      text-align: center;
+    }
+
+    .reviews-mark {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 54px;
+      height: 54px;
+      margin-bottom: 0.8rem;
+      border-radius: 50%;
+      background: #e0f2ff;
+      color: var(--primary-dark);
+      font-size: 1.5rem;
+    }
+
+    .reviews-panel h3 {
+      margin: 0 0 0.6rem;
+      font-size: 1.3rem;
+    }
+
+    .reviews-panel p {
+      max-width: 570px;
+      margin: 0 auto 1.25rem;
+      color: var(--text-muted);
+    }
+
+    .booking-link {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      padding: 0.75rem 1.35rem;
+      border-radius: 999px;
+      background: var(--primary);
+      color: #fff;
+      font-weight: 650;
+      transition: background 0.2s ease, transform 0.2s ease;
+    }
+
+    .booking-link:hover {
+      background: var(--primary-dark);
+      transform: translateY(-1px);
+    }
+
+    .reviews-note {
+      display: block;
+      margin-top: 0.9rem;
+      color: var(--text-muted);
+      font-size: 0.78rem;
+    }
+
+    /* Accessible image lightbox */
+    .photo-lightbox {
+      width: min(94vw, 1100px);
+      max-width: none;
+      max-height: 92vh;
+      padding: 0;
+      border: 0;
+      border-radius: 12px;
+      background: #111;
+      box-shadow: 0 20px 60px rgba(0,0,0,0.4);
+      overflow: hidden;
+    }
+
+    .photo-lightbox::backdrop {
+      background: rgba(0,0,0,0.86);
+    }
+
+    .photo-lightbox img {
+      display: block;
+      width: 100%;
+      max-height: 82vh;
+      object-fit: contain;
+      background: #111;
+    }
+
+    .lightbox-toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      padding: 0.65rem 0.85rem;
+      color: #fff;
+      font-size: 0.85rem;
+    }
+
+    .lightbox-close {
+      border: 1px solid rgba(255,255,255,0.5);
+      border-radius: 999px;
+      padding: 0.35rem 0.8rem;
+      background: transparent;
+      color: #fff;
+      font: inherit;
+      cursor: pointer;
+    }
+
+    .lightbox-close:hover {
+      background: rgba(255,255,255,0.15);
+    }
+
     /* Contact & map */
 
     #contact {
@@ -582,6 +717,7 @@
       <nav class="nav-links" id="navLinks">
         <a href="#about">About</a>
         <a href="#gallery">Inside</a>
+        <a href="#reviews">Guest reviews</a>
         <a href="#contact">Contact</a>
         <a href="https://www.booking.com/hotel/gb/dovehouse-redcar.en-gb.html"
            target="_blank" rel="noopener">
@@ -608,6 +744,7 @@
         <div class="hero-actions">
           <button class="btn-primary" data-scroll="#contact">Check availability</button>
           <button class="btn-outline" data-scroll="#about">Learn more</button>
+          <a class="btn-outline" href="https://www.booking.com/hotel/gb/dovehouse-redcar.en-gb.html" target="_blank" rel="noopener">Book on Booking.com</a>
         </div>
       </div>
     </section>
@@ -662,13 +799,13 @@
         <div class="section-heading">
           <h2>Inside the house</h2>
           <p>
-            Light, comfortable rooms with everything you need for a relaxed stay, from cosy seating to a practical dining space.
+            Take a closer look around Dovehouses. Select any photograph to view it larger.
           </p>
         </div>
 
         <div class="cards-grid">
           <article class="card">
-            <img src="living-room.jpg" alt="Back garden at Dovehouses with swings" />
+            <img src="living-room.jpg" alt="Back garden at Dovehouses with swings" loading="lazy" tabindex="0" role="button" aria-label="Enlarge photograph: back garden at Dovehouses" />
             <div class="card-body">
               <h3>Back garden</h3>
               <p>Enclosed lawn with swings and space for children to play safely.</p>
@@ -677,7 +814,7 @@
           </article>
 
           <article class="card">
-            <img src="house-exterior.jpg" alt="Front view of Dovehouses in Redcar" />
+            <img src="house-exterior.jpg" alt="Front view of Dovehouses in Redcar" loading="lazy" tabindex="0" role="button" aria-label="Enlarge photograph: front of Dovehouses" />
             <div class="card-body">
               <h3>Spacious home</h3>
               <p>Traditional Redcar house with room for up to eight guests across four bedrooms.</p>
@@ -686,13 +823,32 @@
           </article>
 
           <article class="card">
-            <img src="kitchen-diner.jpg" alt="Kitchen and dining area set up for self‑catering stays" />
+            <img src="kitchen-diner.jpg" alt="Kitchen and dining area set up for self‑catering stays" loading="lazy" tabindex="0" role="button" aria-label="Enlarge photograph: kitchen and dining area" />
             <div class="card-body">
               <h3>Kitchen & dining</h3>
               <p>Fully equipped kitchen with gas cooker, dishwasher, fridge/freezer, microwave and washing machine for longer stays.</p>
               <p>Bright dining area for shared meals and planning days out.</p>
             </div>
           </article>
+        </div>
+      </div>
+    </section>
+
+
+
+    <!-- GUEST REVIEWS -->
+    <section id="reviews">
+      <div class="section-inner">
+        <div class="section-heading">
+          <h2>Guest reviews</h2>
+          <p>Thinking about staying at Dovehouses? Read feedback from guests who have stayed with us.</p>
+        </div>
+        <div class="reviews-panel">
+          <div class="reviews-mark" aria-hidden="true">★</div>
+          <h3>See what our guests say</h3>
+          <p>For the latest guest comments and the current review score, visit our verified property listing on Booking.com.</p>
+          <a class="booking-link" href="https://www.booking.com/hotel/gb/dovehouse-redcar.en-gb.html#tab-reviews" target="_blank" rel="noopener">Read guest reviews on Booking.com <span aria-hidden="true">↗</span></a>
+          <span class="reviews-note">Reviews and ratings are shown on Booking.com so you can read the original guest feedback.</span>
         </div>
       </div>
     </section>
@@ -797,6 +953,17 @@
     </section>
   </main>
 
+
+
+  <!-- Image viewer used by the Inside the house gallery -->
+  <dialog class="photo-lightbox" id="photoLightbox" aria-label="Enlarged property photograph">
+    <div class="lightbox-toolbar">
+      <span id="lightboxCaption">Dovehouses photograph</span>
+      <button class="lightbox-close" type="button" id="lightboxClose" aria-label="Close enlarged photograph">Close ✕</button>
+    </div>
+    <img id="lightboxImage" src="" alt="" />
+  </dialog>
+
   <footer>
     <div class="footer-inner">
       <span>© <span id="year"></span> Dovehouses, Redcar.</span>
@@ -852,6 +1019,40 @@
       )}&body=${encodeURIComponent(bodyLines.join("\n"))}`;
 
       window.location.href = mailto;
+    });
+
+
+
+    // Enlarge gallery photographs in an accessible lightbox.
+    const photoLightbox = document.getElementById("photoLightbox");
+    const lightboxImage = document.getElementById("lightboxImage");
+    const lightboxCaption = document.getElementById("lightboxCaption");
+    const lightboxClose = document.getElementById("lightboxClose");
+
+    function openPhoto(image) {
+      lightboxImage.src = image.currentSrc || image.src;
+      lightboxImage.alt = image.alt;
+      lightboxCaption.textContent = image.alt || "Dovehouses photograph";
+      if (typeof photoLightbox.showModal === "function") {
+        photoLightbox.showModal();
+      } else {
+        window.open(lightboxImage.src, "_blank", "noopener");
+      }
+    }
+
+    document.querySelectorAll("#gallery .card img").forEach(image => {
+      image.addEventListener("click", () => openPhoto(image));
+      image.addEventListener("keydown", event => {
+        if (event.key === "Enter" || event.key === " ") {
+          event.preventDefault();
+          openPhoto(image);
+        }
+      });
+    });
+
+    lightboxClose.addEventListener("click", () => photoLightbox.close());
+    photoLightbox.addEventListener("click", event => {
+      if (event.target === photoLightbox) photoLightbox.close();
     });
 
     // Dynamic year in footer
