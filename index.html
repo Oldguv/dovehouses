@@ -214,10 +214,10 @@
         </div>
       </div>
     </section>
-    <!-- Additional photos are split into two galleries based on 13/15 in each filename. -->
+    <!-- Additional photos are loaded from the separate house-13 and house-15 folders. -->
     <section id="gallery" class="gallery-section">
       <div class="section-inner">
-        <div class="section-heading"><h2>Photo galleries</h2><p>Browse photographs of each property. New photos appear automatically when uploaded to the GitHub gallery folder with 13 or 15 in the filename.</p></div>
+        <div class="section-heading"><h2>Photo galleries</h2><p>Browse photographs of each property. New photos appear automatically when uploaded to the relevant property folder.</p></div>
         <p class="gallery-status" id="galleryStatus" aria-live="polite">Loading photographs…</p>
         <div class="gallery-property" id="house13Section">
           <div class="gallery-property-heading"><h3>Dovehouse No. 13</h3><p>Photographs of property number 13</p></div>
@@ -353,31 +353,30 @@
       });
     });
 
-    // Classify gallery photos by a house number in their filename.
-    // Examples: Bedroom13.JPG, Living-Room15.JPG, House-13-Kitchen.jpg.
+    // Load each property's photographs directly from its own GitHub folder.
     async function loadAdditionalGalleryPhotos() {
       const status = document.getElementById("galleryStatus");
       const gallery13 = document.getElementById("gallery13");
       const gallery15 = document.getElementById("gallery15");
-      const apiUrl = "https://api.github.com/repos/Oldguv/dovehouses/contents/gallery?ref=main";
       const imageExtensions = /\.(jpe?g|png|webp|gif|avif)$/i;
-
-      function houseNumber(filename) {
-        const stem = filename.replace(/\.[^.]+$/, "");
-        // Accept house13, house-13, house_13, bedroom13 and bedroom-13 patterns.
-        const match13 = /(?:house[\s_-]*)?13$/i.test(stem) || /(?:^|[-_\s])13(?:$|[-_\s])/i.test(stem);
-        const match15 = /(?:house[\s_-]*)?15$/i.test(stem) || /(?:^|[-_\s])15(?:$|[-_\s])/i.test(stem);
-        if (match13 && !match15) return "13";
-        if (match15 && !match13) return "15";
-        return null;
-      }
+      const folders = [
+        {
+          house: "13",
+          target: gallery13,
+          apiUrl: "https://api.github.com/repos/Oldguv/dovehouses/contents/gallery/house-13?ref=main"
+        },
+        {
+          house: "15",
+          target: gallery15,
+          apiUrl: "https://api.github.com/repos/Oldguv/dovehouses/contents/gallery/house-15?ref=main"
+        }
+      ];
 
       function addPhoto(file, target, house) {
         const title = file.name.replace(/\.[^.]+$/, "").replace(/[-_]+/g, " ").replace(/\b\w/g, c => c.toUpperCase());
         const article = document.createElement("article");
         article.className = "card";
         const img = document.createElement("img");
-        // Use GitHub's supplied download URL; this safely handles spaces and unusual filename characters.
         img.src = file.download_url;
         img.alt = `${title} at Dovehouse No. ${house}`;
         img.loading = "lazy";
@@ -386,8 +385,9 @@
         img.setAttribute("aria-label", `Enlarge photograph: ${title}`);
         img.addEventListener("error", () => {
           article.remove();
-          const count = target.querySelectorAll(".card").length;
-          if (count === 0) target.innerHTML = '<p class="gallery-empty">No photographs could be loaded for this property. Please check the image files in GitHub.</p>';
+          if (target.querySelectorAll(".card").length === 0) {
+            target.innerHTML = '<p class="gallery-empty">No photographs could be loaded for this property. Please check the image files in GitHub.</p>';
+          }
         }, { once: true });
         const body = document.createElement("div");
         body.className = "card-body";
@@ -399,32 +399,29 @@
       }
 
       try {
-        const response = await fetch(apiUrl, {
-          headers: { Accept: "application/vnd.github+json" },
-          cache: "no-store"
-        });
-        if (!response.ok) throw new Error(`GitHub returned ${response.status}`);
-        const files = await response.json();
-        if (!Array.isArray(files)) throw new Error("GitHub did not return a folder listing.");
+        const results = await Promise.all(folders.map(async folder => {
+          const response = await fetch(folder.apiUrl, {
+            headers: { Accept: "application/vnd.github+json" },
+            cache: "no-store"
+          });
+          if (!response.ok) throw new Error(`GitHub returned ${response.status} for house ${folder.house}`);
+          const files = await response.json();
+          if (!Array.isArray(files)) throw new Error(`GitHub did not return a folder listing for house ${folder.house}`);
+          const photos = files.filter(file => file.type === "file" && imageExtensions.test(file.name));
+          photos.sort((a, b) => a.name.localeCompare(b.name, undefined, { numeric: true, sensitivity: "base" }));
+          photos.forEach(file => addPhoto(file, folder.target, folder.house));
+          if (!photos.length) {
+            folder.target.innerHTML = '<p class="gallery-empty">No photographs have been added to this folder yet.</p>';
+          }
+          return { house: folder.house, count: photos.length };
+        }));
 
-        const photos = files.filter(file => file.type === "file" && imageExtensions.test(file.name));
-        const photos13 = photos.filter(file => houseNumber(file.name) === "13");
-        const photos15 = photos.filter(file => houseNumber(file.name) === "15");
-        const unlabelled = photos.length - photos13.length - photos15.length;
-
-        const sortPhotos = list => list.sort((a, b) => a.name.localeCompare(b.name, undefined, { numeric: true, sensitivity: "base" }));
-        sortPhotos(photos13).forEach(file => addPhoto(file, gallery13, "13"));
-        sortPhotos(photos15).forEach(file => addPhoto(file, gallery15, "15"));
-
-        if (!photos13.length) gallery13.innerHTML = '<p class="gallery-empty">No No. 13 photos found. Include “13” at the end of the filename, e.g. Bedroom13.JPG.</p>';
-        if (!photos15.length) gallery15.innerHTML = '<p class="gallery-empty">No No. 15 photos found. Include “15” at the end of the filename, e.g. Bedroom15.JPG.</p>';
-
-        status.textContent = `${photos13.length} photo(s) for No. 13 and ${photos15.length} photo(s) for No. 15.${unlabelled ? ` ${unlabelled} photo(s) were not shown because their filenames do not clearly identify house 13 or 15.` : ""}`;
+        status.textContent = `${results[0].count} photo(s) for No. 13 and ${results[1].count} photo(s) for No. 15.`;
       } catch (error) {
         console.error("Could not load Dovehouses gallery:", error);
         status.textContent = "The photo galleries could not be loaded. Please try again later.";
-        gallery13.innerHTML = '<p class="gallery-empty">Photos are temporarily unavailable.</p>';
-        gallery15.innerHTML = '<p class="gallery-empty">Photos are temporarily unavailable.</p>';
+        if (!gallery13.querySelector(".card")) gallery13.innerHTML = '<p class="gallery-empty">Photos are temporarily unavailable.</p>';
+        if (!gallery15.querySelector(".card")) gallery15.innerHTML = '<p class="gallery-empty">Photos are temporarily unavailable.</p>';
       }
     }
 
