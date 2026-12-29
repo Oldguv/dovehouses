@@ -275,21 +275,29 @@
 
     .about-keypoints {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
-      gap: 0.75rem;
-      margin-top: 1.2rem;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 0.8rem;
+      margin-top: 1.35rem;
     }
 
     .about-chip {
-      padding: 0.45rem 0.7rem;
-      border-radius: 999px;
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      min-height: 68px;
+      padding: 0.85rem 0.9rem;
+      border-radius: var(--radius);
       background: #fff;
       border: 1px solid #dbe2ec;
-      font-size: 0.8rem;
-      flex: 0 1 auto;
-      min-width: 11rem;
-      text-align: center;
+      font-size: 0.88rem;
+      text-align: left;
       color: var(--text-muted);
+    }
+    .about-chip-icon {
+      flex: 0 0 1.65rem;
+      width: 1.65rem;
+      text-align: center;
+      font-size: 1.25rem;
     }
 
     .about-card {
@@ -364,6 +372,19 @@
 
     .card-body {
       flex: 1;
+    }
+
+    .gallery-status {
+      margin: 0 0 1rem;
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 0.9rem;
+    }
+    .gallery-extra {
+      margin-top: 1.5rem;
+    }
+    .gallery-extra .card img {
+      height: 220px;
     }
 
     /* Guest reviews */
@@ -676,6 +697,7 @@
         grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
       }
       .feature-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .about-keypoints { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 
       .about-card {
         order: -1;
@@ -739,6 +761,7 @@
     }
 
     @media (max-width: 480px) {
+      .about-keypoints { grid-template-columns: 1fr; }
       .hero {
         min-height: 72vh;
       }
@@ -819,16 +842,16 @@
               Situated nearby is Locke Park, which has a boating lake, bowling green, children's play area, tennis courts and beautiful flower beds. A Chinese takeaway restaurant is within about 150 metres, the beach and town centre are within easy walking distance, and a bus stop is situated right outside.
             </p>
           
-            <div class="about-keypoints">
-              <div class="about-chip">Sleeps up to 8 guests</div>
-              <div class="about-chip">Near beach & town centre</div>
-              <div class="about-chip">Fully equipped kitchen with dishwasher</div>
-              <div class="about-chip">Gas, electric & linen included</div>
-              <div class="about-chip">Free Wi-Fi</div>
-              <div class="about-chip">Two bathrooms</div>
-              <div class="about-chip">Private garden & parking</div>
-              <div class="about-chip">Cot & highchair available</div>
-              <div class="about-chip">No pets</div>
+            <div class="about-keypoints" aria-label="Dovehouses highlights">
+              <div class="about-chip"><span class="about-chip-icon" aria-hidden="true">👨‍👩‍👧‍👦</span><span>Sleeps up to 8 guests</span></div>
+              <div class="about-chip"><span class="about-chip-icon" aria-hidden="true">🏖️</span><span>Near beach & town centre</span></div>
+              <div class="about-chip"><span class="about-chip-icon" aria-hidden="true">🍽️</span><span>Fully equipped kitchen with dishwasher</span></div>
+              <div class="about-chip"><span class="about-chip-icon" aria-hidden="true">⚡</span><span>Gas, electric & linen included</span></div>
+              <div class="about-chip"><span class="about-chip-icon" aria-hidden="true">📶</span><span>Free Wi-Fi</span></div>
+              <div class="about-chip"><span class="about-chip-icon" aria-hidden="true">🛁</span><span>Two bathrooms</span></div>
+              <div class="about-chip"><span class="about-chip-icon" aria-hidden="true">🌳</span><span>Private garden & parking</span></div>
+              <div class="about-chip"><span class="about-chip-icon" aria-hidden="true">🍼</span><span>Cot & highchair available</span></div>
+              <div class="about-chip"><span class="about-chip-icon" aria-hidden="true">🐾</span><span>No pets</span></div>
             </div>
           </div>
 
@@ -845,8 +868,8 @@
       </div>
     </section>
 
-    <!-- GALLERY / SERVICES -->
-    <section id="gallery">
+    <!-- EXISTING HOMEPAGE PHOTOS: keep these three cards and their descriptions -->
+    <section id="inside">
       <div class="section-inner">
         <div class="section-heading">
           <h2>Inside the house</h2>
@@ -886,7 +909,17 @@
       </div>
     </section>
 
-
+    <!-- AUTOMATIC PHOTO GALLERY: images are loaded from the GitHub /gallery folder -->
+    <section id="gallery" class="gallery-section">
+      <div class="section-inner">
+        <div class="section-heading">
+          <h2>Photo gallery</h2>
+          <p>More photographs of Dovehouses. New photos added to our gallery folder will appear here automatically.</p>
+        </div>
+        <p class="gallery-status" id="galleryStatus" aria-live="polite">Loading photographs…</p>
+        <div class="cards-grid gallery-extra" id="dynamicGallery" aria-label="Additional photographs"></div>
+      </div>
+    </section>
 
     <!-- FACILITIES -->
     <section id="facilities">
@@ -1141,15 +1174,73 @@
       }
     }
 
-    document.querySelectorAll("#gallery .card img").forEach(image => {
-      image.addEventListener("click", () => openPhoto(image));
-      image.addEventListener("keydown", event => {
-        if (event.key === "Enter" || event.key === " ") {
+    // Event delegation keeps both the original and automatically loaded photos clickable.
+    ["inside", "gallery"].forEach(sectionId => {
+      const section = document.getElementById(sectionId);
+      section.addEventListener("click", event => {
+        const image = event.target.closest(".card img");
+        if (image) openPhoto(image);
+      });
+      section.addEventListener("keydown", event => {
+        const image = event.target.closest(".card img");
+        if (image && (event.key === "Enter" || event.key === " ")) {
           event.preventDefault();
           openPhoto(image);
         }
       });
     });
+
+    // Load every supported image placed in /gallery in this public GitHub repository.
+    // No access token is needed because the repository is public.
+    async function loadAdditionalGalleryPhotos() {
+      const status = document.getElementById("galleryStatus");
+      const gallery = document.getElementById("dynamicGallery");
+      const apiUrl = "https://api.github.com/repos/Oldguv/dovehouses/contents/gallery?ref=main";
+      const imageExtensions = /\.(jpe?g|png|webp|gif|avif)$/i;
+
+      try {
+        const response = await fetch(apiUrl, { headers: { Accept: "application/vnd.github+json" }, cache: "no-store" });
+        if (!response.ok) throw new Error(response.status === 404 ? "The gallery folder has not been created yet." : `GitHub returned ${response.status}.`);
+        const files = await response.json();
+        const photos = files
+          .filter(file => file.type === "file" && imageExtensions.test(file.name))
+          .sort((a, b) => a.name.localeCompare(b.name, undefined, { numeric: true, sensitivity: "base" }));
+
+        if (!photos.length) {
+          status.textContent = "More photographs will appear here when they are added to the gallery folder.";
+          return;
+        }
+
+        photos.forEach(file => {
+          const title = file.name
+            .replace(/\.[^.]+$/, "")
+            .replace(/[-_]+/g, " ")
+            .replace(/\b\w/g, character => character.toUpperCase());
+          const article = document.createElement("article");
+          article.className = "card";
+          const img = document.createElement("img");
+          img.src = `https://raw.githubusercontent.com/Oldguv/dovehouses/main/gallery/${encodeURIComponent(file.name).replace(/%2F/g, "/")}`;
+          img.alt = `${title} at Dovehouses`;
+          img.loading = "lazy";
+          img.tabIndex = 0;
+          img.setAttribute("role", "button");
+          img.setAttribute("aria-label", `Enlarge photograph: ${title}`);
+          const body = document.createElement("div");
+          body.className = "card-body";
+          const heading = document.createElement("h3");
+          heading.textContent = title;
+          body.appendChild(heading);
+          article.append(img, body);
+          gallery.appendChild(article);
+        });
+        status.textContent = `${photos.length} additional photograph${photos.length === 1 ? "" : "s"}.`;
+      } catch (error) {
+        console.info("Additional Dovehouses gallery photos are not available yet:", error);
+        status.textContent = "Add your photographs to the gallery folder in GitHub and they will appear here automatically.";
+      }
+    }
+
+    loadAdditionalGalleryPhotos();
 
     lightboxClose.addEventListener("click", () => photoLightbox.close());
     photoLightbox.addEventListener("click", event => {
